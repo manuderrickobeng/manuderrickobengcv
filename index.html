@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manu Derrick Obeng — Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0f0a;
+            --surface: #141810;
+            --card: #1a1f16;
+            --border: #2a3024;
+            --accent: #7eb856;
+            --accent2: #b8d96e;
+            --text: #e8ead4;
+            --muted: #7a8a6a;
+            --dim: #4a5a3a;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* — NAV — */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 4rem;
+            background: rgba(12, 15, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* — HERO — */
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(126, 184, 86, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-name span {
+            color: var(--accent);
+        }
+
+        .hero-bio {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            border: 1px solid var(--accent);
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            border-color: var(--accent2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            width: 240px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: -2s;
+            margin-right: 3rem;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* — SECTION BASE — */
+        section {
+            padding: 6rem 4rem;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            line-height: 1.1;
+        }
+
+        /* — ABOUT / SKILLS — */
+        #skills {
+            background: var(--surface);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.75rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .skill-group:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .skill-group-title {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.75rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-radius: 1px;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        /* — PROJECTS — */
+        #projects {
+            background: var(--bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(126, 184, 86, 0.12);
+            border: 1px solid rgba(126, 184, 86, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .project-link:hover {
+            gap: 1rem;
+        }
+
+        /* — EXPERIENCE — */
+        #experience {
+            background: var(--surface);
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            padding: 0 0 3rem 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--surface);
+        }
+
+        .timeline-org {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-role {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        /* — CERTIFICATES — */
+        #certificates {
+            background: var(--bg);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            transition: border-color 0.3s, transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .cert-badge {
+            width: 36px;
+            height: 36px;
+            background: rgba(126, 184, 86, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .cert-arrow {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* — CONTACT — */
+        #contact {
+            background: var(--surface);
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: rgba(126, 184, 86, 0.1);
+            border: 1px solid rgba(126, 184, 86, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .contact-detail {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .contact-detail strong {
+            display: block;
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 0.1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-detail a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover {
+            color: var(--accent);
+        }
+
+        .contact-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            line-height: 1.5;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding-left: 2rem;
+            font-style: italic;
+        }
+
+        /* — FOOTER — */
+        footer {
+            padding: 2rem 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--dim);
+        }
+
+        /* — ANIMATIONS — */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* — SCROLLBAR — */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--dim);
+            border-radius: 3px;
+        }
+
+        /* — RESPONSIVE — */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            #hero {
+                grid-template-columns: 1fr;
+                padding: 7rem 2rem 4rem;
+            }
+
+            .hero-right {
+                align-items: flex-start;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .stat-card {
+                width: auto;
+                flex: 1;
+                min-width: 140px;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-logo">MDO</div>
+        <ul class="nav-links">
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-left">
+            <div class="hero-label">Tech × Sustainability</div>
+            <h1 class="hero-name">Manu Derrick<br><span>Obeng</span></h1>
+            <p class="hero-bio">
+                Aspiring technologist dedicated to hybridizing computer science and environmental sustainability —
+                building intelligent systems that transform how communities manage waste and protect natural resources.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="stat-card">
+                <div class="stat-num">30%</div>
+                <div class="stat-label">Reduction in waterborne diseases via H2O Hope Horizon</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">40%</div>
+                <div class="stat-label">Improvement in team technical skills at Koss Robotics</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">20%</div>
+                <div class="stat-label">Improvement in waste data accuracy at EPA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <p class="section-label fade-in">Technical Arsenal</p>
+        <h2 class="section-title fade-in">Skills &amp; Tools</h2>
+        <div class="skills-grid">
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Programming Languages</div>
+                <div class="skill-tags">
+                    <span class="tag">Python</span><span class="tag">C++</span><span class="tag">C</span>
+                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Flask</span>
+                    <span class="tag">Jinja 2</span><span class="tag">Bootstrap</span>
+                </div>
+            </div>
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Hardware</div>
+                <div class="skill-tags">
+                    <span class="tag">Arduino UNO</span><span class="tag">Ultrasonic Sensors</span>
+                    <span class="tag">Infrared Sensors</span><span class="tag">Actuators</span>
+                </div>
+            </div>
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Tools &amp; Platforms</div>
+                <div class="skill-tags">
+                    <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">MATLAB</span>
+                    <span class="tag">Multisim</span><span class="tag">Node.js</span>
+                </div>
+            </div>
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Operating Systems</div>
+                <div class="skill-tags">
+                    <span class="tag">Windows</span><span class="tag">Kali Linux</span>
+                </div>
+            </div>
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Languages</div>
+                <div class="skill-tags">
+                    <span class="tag">English</span><span class="tag">Akan</span>
+                </div>
+            </div>
+            <div class="skill-group fade-in">
+                <div class="skill-group-title">Interests</div>
+                <div class="skill-tags">
+                    <span class="tag">Football</span><span class="tag">Photography</span>
+                    <span class="tag">Scientific Articles</span><span class="tag">Environmental Issues</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <p class="section-label fade-in">Built &amp; Shipped</p>
+        <h2 class="section-title fade-in">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-icon">👟</div>
+                <div class="project-title">Smart Shoe for the Blind</div>
+                <p class="project-desc">A wearable assistive device using ultrasonic sensors and an Arduino board. The
+                    sensor detects obstacles within a programmed range and triggers a buzzer to alert the visually
+                    impaired wearer, significantly enhancing mobility and safety during navigation.</p>
+                <a href="https://drive.google.com/file/d/1QQxRWD_vpIRS0vOJWaCxQuXsJUyXSQJk/view?usp=drive_link"
+                    target="_blank" class="project-link">View Project →</a>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-icon">🗑️</div>
+                <div class="project-title">Smart Dustbin</div>
+                <p class="project-desc">An automated waste management system built with an ultrasonic sensor, servo
+                    motor, and Arduino. The dustbin automatically opens when trash is detected and alerts sanitation
+                    workers when it needs emptying — optimizing urban waste collection efficiency.</p>
+                <a href="https://drive.google.com/file/d/15ZCdmHZpZbPxXaN_U67IdF6yunDe7Rw4/view?usp=drive_link"
+                    target="_blank" class="project-link">View Project →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <p class="section-label fade-in">Journey</p>
+        <h2 class="section-title fade-in">Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-org">H2O Hope Horizon</div>
+                <div class="timeline-role">Co-founder</div>
+                <p class="timeline-desc">Spearheaded a large-scale water pollution symposium engaging 20 schools,
+                    coordinating logistics, expert speakers, and educational materials. Mobilized students and local
+                    leaders, driving efforts that led to a 30% reduction in waterborne diseases across multiple
+                    communities and significantly improved water quality.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-org">Koss Robotics</div>
+                <div class="timeline-role">President</div>
+                <p class="timeline-desc">Led intensive workshops and mentoring sessions, significantly elevating team
+                    technical proficiency. Navigated complex logistics and tight timelines, resulting in national
+                    competition success and a measurable 40% improvement in team technical skills. Overcame resource
+                    limitations to ensure sustained growth and innovation.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-org">Environmental Protection Agency</div>
+                <div class="timeline-role">Intern</div>
+                <p class="timeline-desc">Calibrated sensors transmitting signals to the monitoring centre, enhancing
+                    accuracy at all measurement points and achieving a 20% improvement in waste data quality. Gained
+                    critical insights from industry leaders in sustainability, contributing to projects aimed at
+                    reducing waste and promoting eco-friendly practices.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-org">IMUNA — International Model United Nations Association</div>
+                <div class="timeline-role">Intern</div>
+                <p class="timeline-desc">Promoted sustainability initiatives via social media and onboarded new
+                    participants through referral campaigns, contributing to the expansion of the global community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+        <p class="section-label fade-in">Recognition</p>
+        <h2 class="section-title fade-in">Certificates &amp; Awards</h2>
+        <div class="cert-grid">
+            <a href="https://drive.google.com/file/d/1axdBl0PMOFDEV9RZ1w41mH8WniRejB4/view?usp=drive_link"
+                target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">🚀</div>
+                <div class="cert-name">NASA Space App Challenge</div>
+                <div class="cert-sub">International</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1QHa7Z-gLHpaPYP6yLEmkIwY9h8_01WVG/view?usp=drive_link"
+                target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">🌿</div>
+                <div class="cert-name">Liquid Tree</div>
+                <div class="cert-sub">International</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1cW1iWGcDU2FeCErDAktvXeZ9NFr2RNV9/view?usp=sharing" target="_blank"
+                class="cert-card fade-in">
+                <div class="cert-badge">🎯</div>
+                <div class="cert-name">Mastering SDGs</div>
+                <div class="cert-sub">Sustainable Development Goals</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://drive.google.com/file/d/17RMsmgPXO2S0CDxY9R_tMG_XP8O9xpE2/view?usp=drive_link"
+                target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">♻️</div>
+                <div class="cert-name">Green Society</div>
+                <div class="cert-sub">Environmental Leadership</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://photos.app.goo.gl/fjdqFRzq6YxGbCXF7" target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">🏛️</div>
+                <div class="cert-name">Harvard Crimson Challenge</div>
+                <div class="cert-sub">Harvard University</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://photos.app.goo.gl/mFeUoZ3AU5srunpJ9" target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">🌍</div>
+                <div class="cert-name">YOUNGO Migration &amp; Climate</div>
+                <div class="cert-sub">Youth Climate Advocacy</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://photos.app.goo.gl/wsvUKadSjJBoxCJH8" target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">🌱</div>
+                <div class="cert-name">Earth Project of Rotaract</div>
+                <div class="cert-sub">Rotary International</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+            <a href="https://photos.app.goo.gl/FXX4mZmDmKsYZJ2P7" target="_blank" class="cert-card fade-in">
+                <div class="cert-badge">📊</div>
+                <div class="cert-name">Data Science &amp; Analytics</div>
+                <div class="cert-sub">National Olympiad in Informatics</div>
+                <span class="cert-arrow">View Certificate →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <p class="section-label fade-in">Let's Connect</p>
+        <h2 class="section-title fade-in">Contact</h2>
+        <div class="contact-inner">
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-detail">
+                        <strong>Email</strong>
+                        <a href="mailto:manuderrickobeng@gmail.com">manuderrickobeng@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-detail">
+                        <strong>Phone</strong>
+                        <a href="tel:+233509622791">+233 509 622 791</a><br>
+                        <a href="tel:+233592772215">+233 592 772 215</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-detail">
+                        <strong>Location</strong>
+                        Kumasi, Ghana
+                    </div>
+                </div>
+            </div>
+            <blockquote class="contact-quote fade-in">
+                "I want to hybridize computer science and environmental sustainability to improve waste management —
+                harnessing machine learning to build a smarter, cleaner world."
+            </blockquote>
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2024 Manu Derrick Obeng</span>
+        <span>Built with purpose — Kumasi, Ghana</span>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
